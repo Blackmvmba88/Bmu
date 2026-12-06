@@ -70,7 +70,7 @@ const moduleForCompetency = (
 ): ModuleDefinition | undefined =>
   candidateModules.find((module) => module.competencyIds.includes(competencyId));
 
-export const MasteryMap: React.FC<MasteryMapProps> = ({ learnerState, onLaunchModule }) => {
+export const MasteryMap: React.FC<MasteryMapProps> = ({ learnerState, onLaunchModule }: MasteryMapProps) => {
   const nodes = useMemo(() => buildNodes(learnerState), [learnerState]);
   const [selectedId, setSelectedId] = useState(nodes[0]?.id ?? '');
   const selectedNode = nodes.find((node) => node.id === selectedId) ?? nodes[0] ?? null;

@@ -84,12 +84,12 @@ export const createRetentionReviewEvent = (
         moduleId: input.moduleId,
         score: input.score,
         metadata: {
+          ...input.metadata,
           retentionReview: true,
           reviewId: input.reviewId,
           reviewPassed,
           minimumScore: input.minimumScore,
           variantIds: [...new Set(input.variantIds)],
-          ...input.metadata,
         },
       },
     ],

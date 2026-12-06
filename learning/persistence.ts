@@ -14,6 +14,9 @@ const isStringArray = (value: unknown): value is string[] =>
 const isFiniteNumber = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value);
 
+const isTimestamp = (value: unknown): boolean =>
+  typeof value === 'string' && Number.isFinite(Date.parse(value));
+
 const isPracticeProgress = (value: unknown): boolean => {
   if (!isRecord(value)) return false;
 
@@ -51,7 +54,10 @@ export const isLearnerState = (
   if (!isStringArray(value.completedModules)) return false;
   if (!Array.isArray(value.artifacts)) return false;
   if (!isStringArray(value.processedEventIds)) return false;
-  if (typeof value.updatedAt !== 'string') return false;
+  if (!isTimestamp(value.updatedAt)) return false;
+  if (!value.artifacts.every((artifact) => isRecord(artifact) && isTimestamp(artifact.createdAt))) {
+    return false;
+  }
 
   for (const progress of Object.values(value.competencies)) {
     if (!isRecord(progress)) return false;
@@ -61,23 +67,8 @@ export const isLearnerState = (
     if (progress.practice !== undefined && !isPracticeProgress(progress.practice)) {
       return false;
     }
-    if (
-      progress.lastDemonstratedAt !== undefined &&
-      typeof progress.lastDemonstratedAt !== 'string'
-    ) {
-      return false;
-    }
-    if (
-      progress.lastReviewAt !== undefined &&
-      typeof progress.lastReviewAt !== 'string'
-    ) {
-      return false;
-    }
-    if (
-      progress.lastUpdatedAt !== undefined &&
-      typeof progress.lastUpdatedAt !== 'string'
-    ) {
-      return false;
+    for (const timestamp of [progress.lastDemonstratedAt, progress.lastReviewAt, progress.lastUpdatedAt]) {
+      if (timestamp !== undefined && !isTimestamp(timestamp)) return false;
     }
   }
 

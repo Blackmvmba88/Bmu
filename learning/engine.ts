@@ -46,7 +46,7 @@ const practiceMastery = (practice: PracticeProgress): number => {
     0.4 + repetition * 0.2 + diversity * 0.25 + consistency * 0.15,
   );
 
-  return clamp01(accuracy * stability);
+  return Math.min(accuracy * stability, diversity);
 };
 
 const updatePractice = (
@@ -176,7 +176,7 @@ const demonstratedKnowledge = (
   score?: number,
   metadata?: Record<string, unknown>,
 ): boolean => {
-  if (retentionReviewPassed(metadata)) return true;
+  if (metadata?.retentionReview === true) return retentionReviewPassed(metadata);
   if (evidenceType === 'mentor-review' && typeof score !== 'number') return true;
   return typeof score === 'number' && clamp01(score) >= SUCCESS_SCORE;
 };
@@ -228,11 +228,18 @@ export const applyLearningEvent = (
       };
     }
 
-    if (evidence.artifact && !artifacts.some((item) => item.id === evidence.artifact?.id)) {
-      artifacts.push({
-        ...evidence.artifact,
-        evidenceIds: [evidence.id],
-      });
+    if (evidence.artifact) {
+      const artifactId = evidence.artifact.id;
+      const index = artifacts.findIndex((item) => item.id === artifactId);
+      const existing = artifacts[index];
+      if (!existing) {
+        artifacts.push({ ...evidence.artifact, evidenceIds: [evidence.id] });
+      } else if (!existing.evidenceIds.includes(evidence.id)) {
+        artifacts[index] = {
+          ...existing,
+          evidenceIds: [...existing.evidenceIds, evidence.id],
+        };
+      }
     }
   }
 
@@ -265,23 +272,25 @@ export const retentionStatus = (
     return { competencyId: competency.id, required: true, due: false };
   }
 
-  const anchor =
-    progress.lastReviewAt ??
-    progress.lastDemonstratedAt ??
-    progress.lastUpdatedAt;
-
-  if (!anchor) {
+  const demonstrationTimes = [progress.lastReviewAt, progress.lastDemonstratedAt]
+    .map((value) => Date.parse(value ?? ''))
+    .filter(Number.isFinite);
+  const anchor = demonstrationTimes.length > 0
+    ? Math.max(...demonstrationTimes)
+    : Date.parse(progress.lastUpdatedAt ?? '');
+  const dueAt = new Date(anchor + competency.retention.reviewEveryDays * DAY_MS);
+  const dueAtMs = dueAt.getTime();
+  if (!Number.isFinite(dueAtMs)) {
     return { competencyId: competency.id, required: true, due: true };
   }
 
-  const dueAtMs = new Date(anchor).getTime() + competency.retention.reviewEveryDays * DAY_MS;
   const daysRemaining = Math.ceil((dueAtMs - now.getTime()) / DAY_MS);
 
   return {
     competencyId: competency.id,
     required: true,
     due: dueAtMs <= now.getTime(),
-    dueAt: new Date(dueAtMs).toISOString(),
+    dueAt: dueAt.toISOString(),
     daysRemaining,
   };
 };
