@@ -48,6 +48,10 @@ This roadmap replaces the old phase numbering with a validation-first path towar
 - [ ] Connect music/frequency/oscillation material as a cross-domain lab.
 - [ ] Generate portfolio artifacts from completed missions.
 - [ ] Add mentor review and evidence-based mastery checkpoints.
+- [ ] Add [Collaboration Lab](COLLABORATION_LAB.md) based on Mission Packets, roles, artifacts and evidence.
+- [ ] Prototype Collaboration Lab locally before adding a social or network layer.
+
+Collaboration Lab is a BMU module that absorbs the former `CLABORATIONMIT` concept. BMU remains the canonical academic platform.
 
 ## Phase F — Certification and institutional layer
 
