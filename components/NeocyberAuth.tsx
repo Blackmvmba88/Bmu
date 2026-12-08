@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { MambaSnakeIcon } from './MambaSnakeIcon';
-import { UserProfile, UserRole } from '../types';
+import { UserProfile } from '../types';
 
 interface NeocyberAuthProps {
   onLogin: (profile: UserProfile) => void;
@@ -78,4 +78,12 @@ export const NeocyberAuth: React.FC<NeocyberAuthProps> = ({ onLogin }) => {
            <button 
              onClick={simulateGoogleLogin}
              disabled={loading}
-             className="w-full flex items-center justify-center gap-4 bg-white text-black py-6 rounded-3xl font-black text-sm uppercase tracking-widest hover:scale-[1.02] transition-all shadow-
+             className="w-full flex items-center justify-center gap-4 bg-white text-black py-6 rounded-3xl font-black text-sm uppercase tracking-widest hover:scale-[1.02] transition-all shadow-xl"
+           >
+             {loading ? 'Conectando…' : 'Continuar con Google'}
+           </button>
+        </div>
+      </div>
+    </div>
+  );
+};
