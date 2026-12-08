@@ -6,7 +6,7 @@
 
 **BlackMamba Corp — 2026**
 
-**Versión:** 1.0 — 8 de diciembre de 2026
+**Versión:** 1.1 — 8 de diciembre de 2026
 
 ---
 
@@ -251,6 +251,23 @@ La excelencia deberá preceder al prestigio. Nuestra legitimidad dependerá de l
 Si nuestra forma de trabajar llega a convertirse en un modelo para otros, será consecuencia de nuestros resultados y de la confianza que hayamos merecido, no una garantía anticipada.
 
 **La excelencia por delante.**
+
+
+## Artículo XX. El Taller de BMU y la construcción de futuro
+
+El Taller de BlackMamba University será el núcleo formativo que vincule el conocimiento con la práctica, la investigación, la creación de herramientas y la validación de soluciones.
+
+Nuestra aspiración es establecer vínculos de cooperación y desarrollar herramientas que contribuyan a una administración responsable, transparente y eficiente de los recursos, al crecimiento de la sociedad y a la comprensión de la complejidad que acompaña a la modernidad.
+
+La visión de futuro no sustituirá el trabajo presente. Cada iniciativa deberá distinguir entre lo concebido, lo planificado, lo construido, lo probado y lo efectivamente puesto en servicio. La imaginación será el punto de partida; la evidencia determinará el alcance de nuestros resultados.
+
+Los proyectos de dispositivos, medios de transporte y otras tecnologías de BlackMamba Corp conservarán su independencia técnica y organizativa. Sus planes no forman parte automáticamente del alcance de BMU ni constituyen productos terminados por el hecho de estar contemplados.
+
+Con el tiempo, podrán aportar al Taller modelos, simulaciones, métodos, casos de estudio y experimentos mediante interfaces documentadas, cuando su madurez, seguridad y pertinencia educativa lo permitan. El Taller no deberá absorber indiscriminadamente sus repositorios ni comprometer sus objetivos propios.
+
+La universidad procurará que cada experiencia de construcción se transforme en conocimiento transmisible: un procedimiento reproducible, una explicación, un prototipo, una prueba, una corrección o un nuevo recurso académico.
+
+**El Taller será el lugar donde el conocimiento se convierte en capacidad y la capacidad en contribución verificable a la sociedad.**
 
 ---
 

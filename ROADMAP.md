@@ -4,12 +4,13 @@ This roadmap replaces the old phase numbering with a validation-first path towar
 
 ## Foundational alignment
 
-The [BMU Foundational Manifesto v1.0](./PHILOSOPHY.md) guides product and institutional development. The following design work translates its principles into future implementation; these items are not yet delivered.
+The [BMU Foundational Manifesto v1.1](./PHILOSOPHY.md) guides product and institutional development. The following design work translates its principles into future implementation; these items are not yet delivered.
 
 - [ ] Specify BlackMamba Honors, cumulative achievement graph, evidence requirements and digital/physical recognition (including the Marco de la Excelencia and Vitrina de Honor).
 - [ ] Design modular enrollment and merit-based scholarships, with academic quality and financial feasibility gates.
 - [ ] Design consent-based academic identity and recognition of real-world contributions, including international opportunities.
 - [ ] Define online and intensive campus learning pathways, continuous digital research access and institutional safeguards.
+- [ ] Define the BMU Workshop as a learning and validation layer: reusable administration tools, documented experiments, evidence, and educational adapters to independently maintained BlackMamba projects. External device and transport projects remain out of BMU implementation scope unless separately approved; integrate educational capabilities only after maturity, safety and relevance review.
 
 ## Phase A — Canonicalize and validate
 
