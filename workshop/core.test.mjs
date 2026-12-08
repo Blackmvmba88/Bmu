@@ -1,0 +1,18 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createExperiment, advanceExperiment, STAGES } from './core.mjs';
+const evidence = (kind, outcome) => ({ id: kind, kind, reference: `fixture:${kind}`, recordedAt: '2026-12-08T00:00:00Z', outcome });
+const fresh = () => createExperiment('exp-1', 'Workshop experiment');
+const planned = () => advanceExperiment(fresh(), 'planned', evidence('plan'));
+const built = () => advanceExperiment(planned(), 'built', evidence('artifact'));
+const tested = () => advanceExperiment(built(), 'tested', evidence('test', 'pass'));
+test('creates a versioned conceived experiment', () => assert.deepEqual(fresh(), { schemaVersion: 1, id: 'exp-1', title: 'Workshop experiment', stage: STAGES[0], evidence: [] }));
+test('requires nonempty identity', () => assert.throws(() => createExperiment(' ', 'title')));
+test('cannot skip or regress stages', () => { assert.throws(() => advanceExperiment(fresh(), 'built', evidence('artifact'))); assert.throws(() => advanceExperiment(planned(), 'conceived', evidence('plan'))); });
+test('requires stage-specific evidence', () => assert.throws(() => advanceExperiment(fresh(), 'planned', evidence('test', 'pass'))));
+test('rejects missing references and invalid dates', () => { assert.throws(() => advanceExperiment(fresh(), 'planned', {...evidence('plan'), reference: ''})); assert.throws(() => advanceExperiment(fresh(), 'planned', {...evidence('plan'), recordedAt: 'bad'})); });
+test('rejects duplicate evidence', () => assert.throws(() => advanceExperiment(planned(), 'built', {...evidence('artifact'), id: 'plan'})));
+test('failed tests cannot claim tested status', () => assert.throws(() => advanceExperiment(built(), 'tested', evidence('test', 'fail'))));
+test('deployment requires explicit verification', () => assert.throws(() => advanceExperiment(tested(), 'deployed', evidence('deployment'))));
+test('progression records all four evidence entries', () => { const done = advanceExperiment(tested(), 'deployed', evidence('deployment', 'verified')); assert.equal(done.stage, 'deployed'); assert.equal(done.evidence.length, 4); assert.throws(() => advanceExperiment(done, 'deployed', evidence('deployment', 'verified'))); });
+test('transitions do not mutate prior snapshots', () => { const original = planned(); const next = advanceExperiment(original, 'built', evidence('artifact')); next.evidence[0].reference = 'changed'; assert.equal(original.stage, 'planned'); assert.equal(original.evidence[0].reference, 'fixture:plan'); });
