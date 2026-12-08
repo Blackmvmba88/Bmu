@@ -8,8 +8,9 @@
     "validate:curriculum": "node scripts/validate-curriculum.mjs",
     "typecheck": "tsc --noEmit",
     "build": "vite build",
-    "check": "npm run validate:curriculum && npm run typecheck && npm run build",
-    "preview": "vite preview"
+    "check": "npm run validate:curriculum && npm run test:workshop && npm run typecheck && npm run build",
+    "preview": "vite preview",
+    "test:workshop": "node --experimental-strip-types --test tests/workshop.test.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.35.0",
