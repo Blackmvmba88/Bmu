@@ -24,6 +24,10 @@ Adaptive explanation or next task
 Artifact / progress evidence
 ```
 
+## Foundational philosophy
+
+The [BMU Foundational Manifesto v1.0](./PHILOSOPHY.md), authored conceptually by Iyari Gómez, establishes the institution's philosophical direction: intellectual autonomy, freedom to learn from errors, interdisciplinary creation, evidence-based excellence, reciprocal commitment and BlackMamba Honors. It describes institutional aspirations, not claims of already implemented features or accredited programs.
+
 ## Pedagogical direction
 
 BMU combines three useful ideas without treating them as magic formulas:
